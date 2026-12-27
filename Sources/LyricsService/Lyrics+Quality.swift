@@ -20,13 +20,23 @@ private let noDurationFactor = 0.8
 private let minimalDurationQuality = 0.5
 private let qualityMixBound = 1.05
 
+private func qualityDistance(_ quality: Double) -> Double {
+    // Exact matches use factors above 1. Scale down the distance for a
+    // perfect similarity so stronger matches stay closer to the bound.
+    if quality > 1 {
+        return (qualityMixBound - 1) / quality
+    }
+    return qualityMixBound - quality
+}
+
 extension Lyrics {
     
     public var quality: Double {
         if let quality = metadata.quality {
             return quality
         }
-        var quality = 1 - pow((qualityMixBound - artistQuality) * (qualityMixBound - titleQuality) * (qualityMixBound - durationQuality), 0.3333)
+        let distance = qualityDistance(artistQuality) * qualityDistance(titleQuality) * qualityDistance(durationQuality)
+        var quality = 1 - pow(distance, 0.3333)
         if metadata.hasTranslation {
             quality += translationBonus
         }
