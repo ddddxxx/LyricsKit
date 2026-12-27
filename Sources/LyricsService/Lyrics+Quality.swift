@@ -91,7 +91,7 @@ extension Lyrics {
         guard dt < 10 else {
             return minimalDurationQuality
         }
-        return 1 - pow(1 - (dt / 10), 2) * (1 - minimalDurationQuality)
+        return 1 - pow(dt / 10, 2) * (1 - minimalDurationQuality)
     }
 }
 
