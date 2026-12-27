@@ -59,16 +59,15 @@ extension Lyrics {
         guard !lines.isEmpty else {
             return nil
         }
-        self.init(lines: lines, idTags: idTags)
-        
+
         // TODO: multiple translation
         if let transContent = languageHeader?.content.first?.lyricContent {
             transContent.prefix(lines.count).enumerated().forEach { index, item in
-                guard !item.isEmpty else { return }
                 let str = item.joined(separator: " ")
+                guard !str.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
                 lines[index].attachments[.translation()] = str
             }
-            metadata.attachmentTags.insert(.translation())
         }
+        self.init(lines: lines, idTags: idTags)
     }
 }
