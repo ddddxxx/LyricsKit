@@ -26,7 +26,8 @@ let lyricsLineRegex = Regex(#"^((?:\[[+-]?\d+:\d+(?:\.\d+)?\])+)(?!\[)([^【\n\r
 
 let base60TimeRegex = Regex(#"^\s*(?:(\d+):)?(\d+(?:.\d+)?)\s*$"#)
 
-let lyricsLineAttachmentRegex = Regex(#"^(\[[+-]?\d+:\d+(?:\.\d+)?\])+\[(.+?)\](.*)"#, options: .anchorsMatchLines)
+// Capture all timestamps without backtracking into a timestamp as an attachment tag.
+let lyricsLineAttachmentRegex = Regex(#"^((?:\[[+-]?\d+:\d+(?:\.\d+)?\])++)\[(.+?)\](.*)"#, options: .anchorsMatchLines)
 
 let timeLineAttachmentRegex = Regex(#"<(\d+,\d+)>"#)
 
